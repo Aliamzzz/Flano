@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}فلانو | تجربه‌های بعدی‌ات در تهران{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block header_class %}site-header--overlay{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-shade"></div>
+  <div class="hero-copy wrap">
+    <span class="eyebrow eyebrow--light">تهران، جورِ دیگر</span>
+    <h1>تجربه‌های بعدی‌ات<br>در تهران را پیدا کن</h1>
+    <p>از یک کافهٔ دنج تا کارگاهی که همیشه می‌خواستی امتحان کنی؛ برنامهٔ بعدی‌ات را اینجا پیدا کن.</p>
+    <form class="hero-search" action="{% url 'places:discover' %}" method="get">
+      <label class="visually-hidden" for="hero-query">نام مکان، محله یا تجربه</label>
+      <input id="hero-query" name="q" type="search" placeholder="دنبال چه تجربه‌ای هستی؟">
+      <button class="button button--copper" type="submit">کشف تجربه‌ها <span aria-hidden="true">←</span></button>
+    </form>
+    <span class="image-note">تصویر نمایشی از بستهٔ طراحی</span>
+  </div>
+  <a href="#intro" class="scroll-hint" aria-label="ادامهٔ صفحه">↓</a>
+</section>
+
+<section class="intro-section section wrap" id="intro">
+  <div class="intro-image"><img src="{% static 'flano/images/about-reference.png' %}" alt="تصویر نمایشی فنجان قهوه روی میز روشن"><span class="image-note image-note--dark">تصویر نمایشی</span></div>
+  <div class="intro-copy"><span class="eyebrow">یه برنامهٔ تازه؟</span><h2>فلانو کجا می‌بره؟</h2><p>فلانو کمک می‌کند تجربه‌های شهری را با سلیقه، زمان و حال‌وهوایت جور کنی؛ بعد هم آن‌ها را در یک فهرست نگه داری و با دوست‌هایت به اشتراک بگذاری.</p><a class="text-link" href="{% url 'core:about' %}">بیشتر دربارهٔ فلانو <span aria-hidden="true">←</span></a></div>
+</section>
+
+<section class="section categories-section">
+  <div class="wrap">
+    <div class="section-heading"><div><span class="eyebrow">هر حال‌وهوا، یک مسیر</span><h2>از کجا شروع کنیم؟</h2></div><a class="text-link" href="{% url 'places:discover' %}">همهٔ تجربه‌ها <span aria-hidden="true">←</span></a></div>
+    <div class="category-grid">
+      <a href="{% url 'places:discover' %}?category=cafe" class="category-card"><img src="{% static 'flano/images/category-cafe.png' %}" alt="فنجان قهوه؛ تصویر نمونهٔ دستهٔ کافه"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>01</span><strong>کافه‌ها</strong><small>برای یک مکثِ خوش‌طعم</small></span></a>
+      <a href="{% url 'places:discover' %}?category=restaurant" class="category-card"><img src="{% static 'flano/images/category-food.png' %}" alt="تصویر نمونهٔ غذا برای دستهٔ رستوران"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>02</span><strong>رستوران‌ها</strong><small>طعم‌های تازه در شهر</small></span></a>
+      <a href="{% url 'places:discover' %}?category=workshop" class="category-card"><img src="{% static 'flano/images/category-workshop.png' %}" alt="دست‌ها در حال شکل‌دادن به سفال؛ تصویر نمونهٔ کارگاه"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>03</span><strong>کارگاه‌ها</strong><small>چیزی را با دست‌های خودت بساز</small></span></a>
+      <a href="{% url 'places:discover' %}?category=experience" class="category-card"><img src="{% static 'flano/images/category-fresh.png' %}" alt="وسایل پیاده‌روی در طبیعت؛ تصویر نمونهٔ تجربه‌های تازه"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>04</span><strong>تجربه‌های تازه</strong><small>یک مسیرِ نرفته را امتحان کن</small></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section featured-section wrap">
+  <div class="section-heading"><div><span class="eyebrow">پیشنهادهای شهر</span><h2>چند تجربه برای شروع</h2></div><a class="text-link" href="{% url 'places:discover' %}">رفتن به فهرست تجربه‌ها <span aria-hidden="true">←</span></a></div>
+  {% if featured_places %}<div class="place-grid">{% for place in featured_places %}{% include 'places/_card.html' with place=place %}{% endfor %}</div>{% else %}<div class="empty-featured"><span class="empty-mark" aria-hidden="true">ف</span><div><h3>فهرست تجربه‌ها در حال شکل‌گرفتن است</h3><p>هنوز تجربهٔ تأییدشده‌ای برای نمایش نداریم. به‌زودی انتخاب‌های تازه را اینجا می‌بینی.</p><a class="button button--outline" href="{% url 'businesses:request' %}">پیشنهاد ثبت یک تجربه</a></div></div>{% endif %}
+</section>
+
+<section class="list-cta section"><div class="wrap list-cta__inner"><div><span class="eyebrow eyebrow--light">ایده‌هایت را یک‌جا نگه دار</span><h2>فهرست بعدیِ تو،<br>با سلیقهٔ خودت</h2><p>کافه‌ها و تجربه‌های موردعلاقه‌ات را کنار هم بگذار؛ بعد با یک لینک برای دوست‌هایت بفرست.</p><a class="button button--paper" href="{% url 'playlists:create' %}">ساخت فهرست شخصی <span aria-hidden="true">←</span></a></div><div class="list-cta__art" aria-hidden="true"><span>شنبه</span><span>یک جای تازه</span><span>باهم؟</span></div></div></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | فلانو{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><span class="eyebrow">{{ eyebrow }}</span><h1>{{ title }}</h1><p>{{ intro }}</p></div></section>
+<section class="section wrap page-sections">{% for heading, body in sections %}<article class="info-panel"><span class="info-panel__number">۰{{ forloop.counter }}</span><div><h2>{{ heading }}</h2><p>{{ body }}</p></div></article>{% endfor %}{% if request.resolver_match.url_name == 'business' %}<a class="button button--copper" href="{% url 'businesses:request' %}">ثبت یا اصلاح اطلاعات</a>{% endif %}</section>
+{% endblock %}

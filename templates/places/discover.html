@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}کشف تجربه‌ها | فلانو{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--compact"><div class="wrap"><span class="eyebrow">یک جای تازه منتظر توست</span><h1>کشف تجربه‌ها</h1><p>با جست‌وجو و فیلترها، گزینه‌ای متناسب با حال‌وهوایت پیدا کن.</p></div></section>
+<section class="section wrap discover-layout">
+  <form class="filter-panel" method="get"><h2>جست‌وجو و فیلتر</h2><div class="field"><label for="filter-q">نام یا توضیح</label><input id="filter-q" name="q" type="search" value="{{ query }}" placeholder="مثلاً کتاب‌فروشی"></div>
+    <div class="field"><label for="filter-category">دسته</label><select id="filter-category" name="category"><option value="">همهٔ دسته‌ها</option>{% for category in categories %}<option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.title }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="filter-neighborhood">محله</label><input id="filter-neighborhood" name="neighborhood" list="neighborhood-options" value="{{ selected_neighborhood }}" placeholder="نام محله"><datalist id="neighborhood-options">{% for item in neighborhoods %}<option value="{{ item }}">{% endfor %}</datalist></div>
+    <div class="field"><label for="filter-feature">ویژگی</label><select id="filter-feature" name="feature"><option value="">همهٔ ویژگی‌ها</option>{% for feature in features %}<option value="{{ feature.slug }}" {% if selected_feature == feature.slug %}selected{% endif %}>{{ feature.title }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="filter-sort">مرتب‌سازی</label><select id="filter-sort" name="sort"><option value="name" {% if selected_sort == 'name' %}selected{% endif %}>نام</option><option value="recent" {% if selected_sort == 'recent' %}selected{% endif %}>تازه‌ترین به‌روزرسانی</option></select></div>
+    <button class="button button--copper button--full" type="submit">اعمال فیلتر</button><a class="filter-reset" href="{% url 'places:discover' %}">پاک‌کردن فیلترها</a>
+  </form>
+  <div class="discover-results"><div class="results-head"><p>{% if page_obj.paginator.count %}{{ page_obj.paginator.count }} تجربه{% else %}نتیجه‌ای پیدا نشد{% endif %}</p></div>
+    {% if page_obj.object_list %}<div class="place-grid">{% for place in page_obj %}{% include 'places/_card.html' with place=place %}{% endfor %}</div>
+      {% if page_obj.has_other_pages %}<nav class="pagination" aria-label="صفحه‌بندی">{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&category={{ selected_category }}&neighborhood={{ selected_neighborhood|urlencode }}&feature={{ selected_feature }}&sort={{ selected_sort }}&page={{ page_obj.previous_page_number }}">قبلی</a>{% endif %}<span>صفحهٔ {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&category={{ selected_category }}&neighborhood={{ selected_neighborhood|urlencode }}&feature={{ selected_feature }}&sort={{ selected_sort }}&page={{ page_obj.next_page_number }}">بعدی</a>{% endif %}</nav>{% endif %}
+    {% else %}<div class="empty-state"><span class="empty-mark" aria-hidden="true">؟</span><h2>هنوز تجربه‌ای برای نمایش نیست</h2><p>این فهرست با بررسی و تأیید اطلاعات کامل‌تر می‌شود. می‌توانی فیلترها را برداری یا یک تجربه را پیشنهاد بدهی.</p><div class="button-row"><a class="button button--outline" href="{% url 'places:discover' %}">پاک‌کردن فیلترها</a><a class="button button--copper" href="{% url 'businesses:request' %}">پیشنهاد یک تجربه</a></div></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load static %}
+<article class="place-card">
+  <a class="place-card__image" href="{{ place.get_absolute_url }}">
+    {% if place.cover %}<img src="{{ place.cover.url }}" alt="{{ place.name }}" loading="lazy">{% elif place.photos.all %}<img src="{{ place.photos.all.0.image.url }}" alt="{{ place.photos.all.0.alt_text|default:place.name }}" loading="lazy">{% else %}<img src="{% static 'flano/images/category-food.png' %}" alt="تصویر نمونه؛ تصویر اختصاصی ثبت نشده" loading="lazy"><span class="image-note">تصویر نمونه</span>{% endif %}
+    {% if place.is_sample %}<span class="sample-tag">نمونه</span>{% endif %}
+  </a>
+  <div class="place-card__body"><div class="place-card__meta"><span>{{ place.category.title }}</span>{% if place.neighborhood %}<span>{{ place.neighborhood }}</span>{% endif %}</div><h3><a href="{{ place.get_absolute_url }}">{{ place.name }}</a></h3><p>{{ place.description|default:"توضیحات تکمیلی ثبت نشده است."|truncatechars:105 }}</p><a class="text-link text-link--small" href="{{ place.get_absolute_url }}">دیدن جزئیات <span aria-hidden="true">←</span></a></div>
+</article>

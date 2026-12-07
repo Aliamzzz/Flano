@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} | فلانو{% endblock %}
+{% block content %}<section class="page-hero"><div class="wrap"><span class="eyebrow">پروفایل تأییدشدهٔ کسب‌وکار</span><h1>{{ profile.name }}</h1><p>{{ profile.description|default:"توضیحات تکمیلی ثبت نشده است." }}</p></div></section><section class="section wrap page-sections"><p class="muted">این معرفی با تأیید مدیر فلانو منتشر شده است. جزئیات مراجعه در فهرست تجربه‌ها در دسترس خواهد بود.</p><a class="button button--outline" href="{% url 'places:discover' %}">دیدن تجربه‌ها</a></section>{% endblock %}

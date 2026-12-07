@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}تماس با ما | فلانو{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><span class="eyebrow">تماس با فلانو</span><h1>حرفی برای گفتن داری؟</h1><p>پیامت را بفرست تا در پنل فلانو بررسی شود. هنوز نشانی ایمیل یا شمارهٔ عمومی برای تماس ثبت نشده است.</p></div></section>
+<section class="section wrap form-layout"><div class="form-aside"><h2>صدای تو راه ما را روشن‌تر می‌کند.</h2><p>برای پیشنهاد، پرسش یا بازخورد از این فرم استفاده کن.</p></div><form class="form-card" method="post">{% csrf_token %}{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}<button class="button button--copper" type="submit">ثبت پیام</button></form></section>
+{% endblock %}

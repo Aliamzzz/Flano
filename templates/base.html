@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ec">
+  <meta name="description" content="فلانو؛ راهی برای کشف کافه‌ها، رستوران‌ها، کارگاه‌ها و تجربه‌های تازهٔ تهران.">
+  <title>{% block title %}فلانو | کشف تجربه‌های تهران{% endblock %}</title>
+  <link rel="preload" href="{% static 'flano/fonts/Modam-Regular.ttf' %}" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{% static 'flano/css/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  <header class="site-header {% block header_class %}{% endblock %}">
+    <a class="brand" href="{% url 'core:home' %}" aria-label="فلانو، صفحهٔ اصلی">
+      <img src="{% static 'flano/images/logo-dark.png' %}" alt="فلانو" class="brand-dark">
+      <img src="{% static 'flano/images/logo-light.png' %}" alt="" aria-hidden="true" class="brand-light">
+    </a>
+    <nav class="desktop-nav" aria-label="منوی اصلی">
+      <a href="{% url 'places:discover' %}">کشف تجربه‌ها</a>
+      <a href="{% url 'core:about' %}">دربارهٔ فلانو</a>
+      <a href="{% url 'core:how' %}">چطور کار می‌کند؟</a>
+      <a href="{% url 'core:business' %}">برای کسب‌وکارها</a>
+    </nav>
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+        <a class="header-account" href="{% url 'accounts:profile' %}">حساب من</a>
+      {% else %}
+        <a class="header-account" href="{% url 'accounts:login' %}">ورود</a>
+      {% endif %}
+    </div>
+    <details class="mobile-nav">
+      <summary aria-label="باز کردن منو"><span></span><span></span><span></span></summary>
+      <nav aria-label="منوی موبایل">
+        <a href="{% url 'places:discover' %}">کشف تجربه‌ها</a>
+        <a href="{% url 'core:about' %}">دربارهٔ فلانو</a>
+        <a href="{% url 'core:how' %}">چطور کار می‌کند؟</a>
+        <a href="{% url 'core:business' %}">برای کسب‌وکارها</a>
+        {% if user.is_authenticated %}<a href="{% url 'accounts:profile' %}">حساب من</a>{% else %}<a href="{% url 'accounts:login' %}">ورود</a>{% endif %}
+      </nav>
+    </details>
+  </header>
+  {% if messages %}<div class="messages" role="status" aria-live="polite">{% for message in messages %}<p class="message message--{{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a href="{% url 'core:home' %}" class="footer-brand"><img src="{% static 'flano/images/logo-light.png' %}" alt="فلانو"></a>
+      <p>برای روزهای معمولی، تجربه‌های تازه پیدا کن.</p>
+      <a class="footer-email" href="{% url 'core:contact' %}">با ما در تماس باش</a>
+    </div>
+    <div class="footer-links">
+      <a href="{% url 'places:discover' %}">کشف تجربه‌ها</a><a href="{% url 'core:about' %}">دربارهٔ فلانو</a><a href="{% url 'core:how' %}">راهنما</a><a href="{% url 'businesses:request' %}">ثبت یا اصلاح کسب‌وکار</a><a href="{% url 'core:contact' %}">تماس با ما</a>
+    </div>
+    <small>© فلانو · نسخهٔ آغازین</small>
+  </footer>
+</body>
+</html>

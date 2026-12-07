@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | فلانو{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--compact"><div class="wrap"><span class="eyebrow">فهرست‌های من</span><h1>{{ heading }}</h1><p>مکان‌های موردعلاقه‌ات را در یک فهرست جمع کن و هر زمان خواستی تنظیماتش را عوض کن.</p></div></section>
+<section class="section wrap narrow-form"><form class="form-card" method="post">{% csrf_token %}{% for field in form %}<div class="field field--{{ field.name }}">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}<div class="button-row"><button class="button button--copper" type="submit">ذخیرهٔ فهرست</button>{% if playlist %}<a class="button button--outline" href="{{ playlist.get_absolute_url }}">بازگشت</a>{% endif %}</div></form></section>
+{% endblock %}
