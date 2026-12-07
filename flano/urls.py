@@ -10,6 +10,7 @@ urlpatterns = [
     path("lists/", include("playlists.urls")),
     path("accounts/", include("accounts.urls")),
     path("business/", include("businesses.urls")),
+    path("posts/", include("posts.urls")),
 ]
 
 if settings.DEBUG:

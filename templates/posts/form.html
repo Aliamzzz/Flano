@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}افزودن پست | فلانو{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--compact"><div class="wrap"><span class="eyebrow">{% if target_kind == 'place' %}تجربهٔ تو{% else %}از این کسب‌وکار بگو{% endif %}</span><h1>افزودن پست دربارهٔ {{ target.name }}</h1><p>پستت بعد از ثبت، بلافاصله در صفحهٔ این مورد و پروفایل تو دیده می‌شود.</p></div></section>
+<section class="section wrap narrow-form"><form class="form-card post-form" method="post" enctype="multipart/form-data">{% csrf_token %}{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}<p class="form-footnote">{% if target_kind == 'place' %}عکس و امتیاز از ۱۰ الزامی است؛ کپشن اختیاری است.{% else %}عکس الزامی است؛ کپشن اختیاری است.{% endif %}</p><button class="button button--copper" type="submit">انتشار پست</button></form></section>
+{% endblock %}

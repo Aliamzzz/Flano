@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}پست {{ post.author.username }} | فلانو{% endblock %}
+{% block content %}<section class="page-hero page-hero--compact"><div class="wrap"><span class="eyebrow">پست کاربر</span><h1>پست {{ post.author.username }}</h1></div></section><section class="section wrap post-detail-wrap">{% include 'posts/_card.html' with post=post is_owner_post=is_author %}<a class="text-link" href="{% if post.place %}{{ post.place.get_absolute_url }}{% else %}{{ post.business.get_absolute_url }}{% endif %}">بازگشت به {{ post.place.name|default:post.business.name }} ←</a></section>{% endblock %}

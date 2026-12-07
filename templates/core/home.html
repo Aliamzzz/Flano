@@ -15,13 +15,12 @@
       <input id="hero-query" name="q" type="search" placeholder="دنبال چه تجربه‌ای هستی؟">
       <button class="button button--copper" type="submit">کشف تجربه‌ها <span aria-hidden="true">←</span></button>
     </form>
-    <span class="image-note">تصویر نمایشی از بستهٔ طراحی</span>
   </div>
   <a href="#intro" class="scroll-hint" aria-label="ادامهٔ صفحه">↓</a>
 </section>
 
 <section class="intro-section section wrap" id="intro">
-  <div class="intro-image"><img src="{% static 'flano/images/about-reference.png' %}" alt="تصویر نمایشی فنجان قهوه روی میز روشن"><span class="image-note image-note--dark">تصویر نمایشی</span></div>
+  <div class="intro-image"><img src="{% static 'flano/images/about-reference.png' %}" alt="فنجان قهوه روی میز روشن"></div>
   <div class="intro-copy"><span class="eyebrow">یه برنامهٔ تازه؟</span><h2>فلانو کجا می‌بره؟</h2><p>فلانو کمک می‌کند تجربه‌های شهری را با سلیقه، زمان و حال‌وهوایت جور کنی؛ بعد هم آن‌ها را در یک فهرست نگه داری و با دوست‌هایت به اشتراک بگذاری.</p><a class="text-link" href="{% url 'core:about' %}">بیشتر دربارهٔ فلانو <span aria-hidden="true">←</span></a></div>
 </section>
 
@@ -29,10 +28,10 @@
   <div class="wrap">
     <div class="section-heading"><div><span class="eyebrow">هر حال‌وهوا، یک مسیر</span><h2>از کجا شروع کنیم؟</h2></div><a class="text-link" href="{% url 'places:discover' %}">همهٔ تجربه‌ها <span aria-hidden="true">←</span></a></div>
     <div class="category-grid">
-      <a href="{% url 'places:discover' %}?category=cafe" class="category-card"><img src="{% static 'flano/images/category-cafe.png' %}" alt="فنجان قهوه؛ تصویر نمونهٔ دستهٔ کافه"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>01</span><strong>کافه‌ها</strong><small>برای یک مکثِ خوش‌طعم</small></span></a>
-      <a href="{% url 'places:discover' %}?category=restaurant" class="category-card"><img src="{% static 'flano/images/category-food.png' %}" alt="تصویر نمونهٔ غذا برای دستهٔ رستوران"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>02</span><strong>رستوران‌ها</strong><small>طعم‌های تازه در شهر</small></span></a>
-      <a href="{% url 'places:discover' %}?category=workshop" class="category-card"><img src="{% static 'flano/images/category-workshop.png' %}" alt="دست‌ها در حال شکل‌دادن به سفال؛ تصویر نمونهٔ کارگاه"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>03</span><strong>کارگاه‌ها</strong><small>چیزی را با دست‌های خودت بساز</small></span></a>
-      <a href="{% url 'places:discover' %}?category=experience" class="category-card"><img src="{% static 'flano/images/category-fresh.png' %}" alt="وسایل پیاده‌روی در طبیعت؛ تصویر نمونهٔ تجربه‌های تازه"><span class="category-card__shade"></span><span class="image-note">تصویر نمونه</span><span class="category-card__copy"><span>04</span><strong>تجربه‌های تازه</strong><small>یک مسیرِ نرفته را امتحان کن</small></span></a>
+      <a href="{% url 'places:discover' %}?category=cafe" class="category-card"><img src="{% static 'flano/images/category-cafe.png' %}" alt="فنجان قهوه"><span class="category-card__shade"></span><span class="category-card__copy"><strong>کافه‌ها</strong><small>برای یک مکثِ خوش‌طعم</small></span></a>
+      <a href="{% url 'places:discover' %}?category=restaurant" class="category-card"><img src="{% static 'flano/images/category-food.png' %}" alt="غذا روی میز"><span class="category-card__shade"></span><span class="category-card__copy"><strong>رستوران‌ها</strong><small>طعم‌های تازه در شهر</small></span></a>
+      <a href="{% url 'places:discover' %}?category=workshop" class="category-card"><img src="{% static 'flano/images/category-workshop.png' %}" alt="دست‌ها در حال شکل‌دادن به سفال"><span class="category-card__shade"></span><span class="category-card__copy"><strong>کارگاه‌ها</strong><small>چیزی را با دست‌های خودت بساز</small></span></a>
+      <a href="{% url 'places:discover' %}?category=experience" class="category-card"><img src="{% static 'flano/images/category-fresh.png' %}" alt="وسایل پیاده‌روی در طبیعت"><span class="category-card__shade"></span><span class="category-card__copy"><strong>تجربه‌های تازه</strong><small>یک مسیرِ نرفته را امتحان کن</small></span></a>
     </div>
   </div>
 </section>

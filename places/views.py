@@ -1,11 +1,9 @@
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
-from .forms import ReviewForm
-from .models import Category, Feature, Place, Review
+from posts.models import UserPost
+from posts.querysets import with_like_state
+from .models import Category, Feature, Place
 
 
 def discover(request):
@@ -39,24 +37,6 @@ def discover(request):
 
 def detail(request, slug):
     place = get_object_or_404(Place.objects.select_related("category").prefetch_related("features", "photos"), slug=slug, is_published=True)
-    form = ReviewForm()
     user_playlists = request.user.playlists.all() if request.user.is_authenticated else []
-    return render(request, "places/detail.html", {"place": place, "review_form": form, "user_playlists": user_playlists})
-
-
-@login_required
-@require_POST
-def add_review(request, slug):
-    place = get_object_or_404(Place, slug=slug, is_published=True)
-    form = ReviewForm(request.POST)
-    if Review.objects.filter(place=place, user=request.user).exists():
-        messages.info(request, "برای این تجربه قبلاً نظر ثبت کرده‌ای.")
-    elif form.is_valid():
-        review = form.save(commit=False)
-        review.place = place
-        review.user = request.user
-        review.save()
-        messages.success(request, "نظر تو پس از بررسی مدیر نمایش داده می‌شود.")
-    else:
-        messages.error(request, "لطفاً امتیاز و متن نظر را بررسی کن.")
-    return redirect(place.get_absolute_url())
+    posts = with_like_state(UserPost.objects.filter(place=place).select_related("author"), request.user)
+    return render(request, "places/detail.html", {"place": place, "user_playlists": user_playlists, "user_posts": posts})

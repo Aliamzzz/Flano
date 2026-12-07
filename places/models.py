@@ -69,15 +69,6 @@ class Place(models.Model):
     def get_absolute_url(self):
         return reverse("places:detail", kwargs={"slug": self.slug})
 
-    @property
-    def approved_reviews(self):
-        return self.reviews.filter(is_approved=True)
-
-    @property
-    def average_rating(self):
-        from django.db.models import Avg
-        return self.approved_reviews.aggregate(value=Avg("rating"))["value"]
-
 
 class PlacePhoto(models.Model):
     place = models.ForeignKey(Place, verbose_name="مکان", on_delete=models.CASCADE, related_name="photos")
@@ -95,6 +86,7 @@ class PlacePhoto(models.Model):
 
 
 class Review(models.Model):
+    """Legacy records retained in the database; new feedback uses UserPost."""
     place = models.ForeignKey(Place, verbose_name="مکان", on_delete=models.CASCADE, related_name="reviews")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name="کاربر", on_delete=models.CASCADE, related_name="reviews")
     rating = models.PositiveSmallIntegerField("امتیاز", validators=[MinValueValidator(1), MaxValueValidator(5)])
@@ -109,4 +101,4 @@ class Review(models.Model):
         verbose_name_plural = "نظرها"
 
     def __str__(self):
-        return f"نظر {self.user} برای {self.place}"
+        return f"نظر قدیمی {self.user} برای {self.place}"

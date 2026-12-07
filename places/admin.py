@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Feature, Place, PlacePhoto, Review
+from .models import Category, Feature, Place, PlacePhoto
 
 
 @admin.register(Category)
@@ -27,15 +27,3 @@ class PlaceAdmin(admin.ModelAdmin):
     filter_horizontal = ("features",)
     prepopulated_fields = {"slug": ("name",)}
     inlines = (PlacePhotoInline,)
-
-
-@admin.register(Review)
-class ReviewAdmin(admin.ModelAdmin):
-    list_display = ("place", "user", "rating", "is_approved", "created_at")
-    list_filter = ("is_approved", "rating", "created_at")
-    search_fields = ("place__name", "user__username", "body")
-    actions = ("approve_reviews",)
-
-    @admin.action(description="تأیید نظرهای انتخاب‌شده")
-    def approve_reviews(self, request, queryset):
-        queryset.update(is_approved=True)

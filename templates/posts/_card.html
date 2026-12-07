@@ -1,0 +1,14 @@
+{% load static %}
+<article class="user-post-card">
+  <div class="user-post-card__top"><a class="post-author" href="{% url 'accounts:public_profile' post.author.username %"><span class="post-avatar" aria-hidden="true">{{ post.author.username|slice:":1" }}</span><span>{{ post.author.username }}</span></a><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"Y/m/d" }}</time></div>
+  <a class="user-post-card__photo" href="{{ post.get_absolute_url }}"><img src="{{ post.image.url }}" alt="تصویر پست {{ post.author.username }}" loading="lazy"></a>
+  <div class="user-post-card__content">
+    {% if post.place %}<a class="post-context" href="{{ post.place.get_absolute_url }}">{{ post.place.name }}<span class="post-rating" aria-label="امتیاز {{ post.rating }} از ۱۰">★ {{ post.rating }} از ۱۰</span></a>{% elif post.business %}<a class="post-context" href="{{ post.business.get_absolute_url }}">{{ post.business.name }}</a>{% endif %}
+    {% if post.caption %}<p class="user-post-caption">{{ post.caption|linebreaksbr }}</p>{% endif %}
+    <div class="post-actions">
+      {% if user.is_authenticated %}<form method="post" action="{% url 'posts:like' post.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="post-action {% if post.viewer_liked %}post-action--liked{% endif %}" type="submit" aria-pressed="{{ post.viewer_liked|yesno:'true,false' }}"><span aria-hidden="true">♥</span> {% if post.viewer_liked %}پسندیدی{% else %}پسند{% endif %} <span class="like-count">{{ post.like_count|default:0 }}</span></button></form>{% else %}<a class="post-action" href="{% url 'accounts:login' %}?next={{ post.get_absolute_url|urlencode }}"><span aria-hidden="true">♥</span> پسند <span class="like-count">{{ post.like_count|default:0 }}</span></a>{% endif %}
+      <button class="post-action share-post" type="button" data-share-url="{{ request.scheme }}://{{ request.get_host }}{{ post.get_absolute_url }}"><span aria-hidden="true">↗</span> اشتراک‌گذاری</button>
+      {% if is_owner_post %}<form method="post" action="{% url 'posts:delete' post.pk %}" onsubmit="return confirm('این پست حذف شود؟')">{% csrf_token %}<button class="post-action post-action--delete" type="submit">حذف پست</button></form>{% endif %}
+    </div>
+  </div>
+</article>

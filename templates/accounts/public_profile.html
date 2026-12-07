@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} | فلانو{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--compact"><div class="wrap"><span class="eyebrow">پروفایل فلانو</span><h1>{{ profile_user.username }}</h1><p>فهرست‌های قابل‌اشتراک و پست‌های منتشرشدهٔ این کاربر.</p>{% if user.is_authenticated and user.pk == profile_user.pk %}<a class="button button--outline" href="{% url 'accounts:profile' %}">مدیریت حساب من</a>{% endif %}</div></section>
+<section class="section wrap profile-section"><div class="section-heading"><div><span class="eyebrow">فهرست‌های عمومی</span><h2>پلی‌لیست‌ها</h2></div></div>{% if playlists %}<div class="playlist-grid">{% for playlist in playlists %}<article class="playlist-card"><span class="eyebrow">قابل مشاهده با لینک</span><h3><a href="{{ playlist.get_absolute_url }}">{{ playlist.title }}</a></h3><p>{{ playlist.description|default:"بدون توضیح"|truncatechars:100 }}</p><small>{{ playlist.places.count }} تجربه</small></article>{% endfor %}</div>{% else %}<p class="muted">فهرست عمومی‌ای برای نمایش نیست.</p>{% endif %}</section>
+<section class="section wrap profile-section"><div class="section-heading"><div><span class="eyebrow">یادداشت‌های تصویری</span><h2>پست‌ها</h2></div></div>{% if user_posts %}<div class="post-grid">{% for post in user_posts %}{% include 'posts/_card.html' with post=post %}{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-mark" aria-hidden="true">◎</span><h2>هنوز پستی منتشر نشده</h2></div>{% endif %}</section>
+{% endblock %}

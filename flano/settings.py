@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "playlists",
     "accounts",
     "businesses",
+    "posts",
 ]
 
 MIDDLEWARE = [
